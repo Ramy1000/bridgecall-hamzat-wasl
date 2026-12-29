@@ -191,7 +191,7 @@ function renderF2FFeed() {
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
         </div>
-        <p class="empty-title">همزة وصل جاهز للترجمة الفورية</p>
+        <p class="empty-title">BridgeCall جاهز للترجمة الفورية</p>
         <p class="empty-desc">اختر أي لغتين، ثم اكتب أو تحدث أو اضغط على إحدى العبارات السريعة بالأسفل.</p>
       </div>
     `;

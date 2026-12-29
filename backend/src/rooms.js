@@ -132,7 +132,7 @@ function createRoomManager({ ttlMs = DEFAULT_ROOM_TTL_MS, maxRooms = MAX_ROOMS }
   }
 
   function createRoom({
-    title = 'مكالمة همزة وصل الآمنة',
+    title = 'مكالمة BridgeCall الآمنة',
     mode = 'video',
     pin = '',
     ephemeral = true,
@@ -153,7 +153,7 @@ function createRoomManager({ ttlMs = DEFAULT_ROOM_TTL_MS, maxRooms = MAX_ROOMS }
 
     const room = {
       code,
-      title: String(title || 'مكالمة همزة وصل الآمنة').trim().slice(0, 120),
+      title: String(title || 'مكالمة BridgeCall الآمنة').trim().slice(0, 120),
       mode: safeMode,
       pinHash: hashPin(pin),
       ephemeral: Boolean(ephemeral),

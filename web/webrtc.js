@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BridgeCall (همزة وصل) — Secure WebRTC Internet Calling Client (Audio & Video)
+ * BridgeCall — Secure WebRTC Internet Calling Client (Audio & Video)
  * Differentiators:
  *  - No phone number needed: 6-char room code or shareable invite link (?room=CODE)
  *  - Optional scrypt-hashed PIN lock on private rooms
@@ -406,7 +406,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            title: $('rtcTitleInput').value.trim() || 'مكالمة همزة وصل الآمنة',
+            title: $('rtcTitleInput').value.trim() || 'مكالمة BridgeCall الآمنة',
             mode: $('rtcModeSelect').value,
             pin: $('rtcPinInput').value.trim(),
             ephemeral: $('rtcEphemeralCheck').checked,
@@ -442,7 +442,7 @@
       if (!rtcState.room) return;
       const link = `${location.origin}/?room=${rtcState.room.code}`;
       if (navigator.share) {
-        navigator.share({ title: 'دعوة مكالمة همزة وصل', text: `انضم لمكالمة مترجمة آمنة (كود: ${rtcState.room.code})`, url: link }).catch(() => {});
+        navigator.share({ title: 'دعوة مكالمة BridgeCall', text: `انضم لمكالمة مترجمة آمنة (كود: ${rtcState.room.code})`, url: link }).catch(() => {});
       } else {
         await navigator.clipboard?.writeText(link).catch(() => {});
         notify(`تم نسخ رابط الغرفة: ${rtcState.room.code}`);

@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>همزة وصل · BridgeCall — مترجم فوري وتسجيل مكالمات بموافقة الطرفين</title>
-  <meta name="description" content="همزة وصل (BridgeCall) تطبيق للترجمة الفورية أثناء المكالمات واللقاءات المباشرة بين 14 لغة، مع تسجيل صوتي شفاف يبدأ بعد إعلام جميع الأطراف بلغتهم." />
+  <title>BridgeCall — مترجم فوري ومراسلة ومكالمات آمنة</title>
+  <meta name="description" content="BridgeCall — تطبيق للترجمة الفورية والمراسلة والمكالمات الآمنة عبر 14 لغة عالمية مع تسجيل شفاف يبدأ بعد موافقة جميع الأطراف بلغتهم." />
+  <meta name="author" content="Ramy (Ramy1000)" />
+  <meta name="copyright" content="© 2026 Ramy (Ramy1000). All Rights Reserved." />
   <meta name="theme-color" content="#0b7a7f" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a7f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 16h18M16 7a14 14 0 0 1 0 18M16 7a14 14 0 0 0 0 18' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
@@ -27,7 +29,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">همزة وصل <span class="brand-en">BridgeCall</span></h1>
+          <h1 class="brand-title" dir="ltr">BridgeCall</h1>
           <p class="brand-subtitle">الترجمة الفورية والتواصل الواضح عبر 14 لغة عالمية</p>
         </div>
       </div>
@@ -333,7 +335,7 @@
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
               </div>
-              <p class="empty-title">همزة وصل جاهز للترجمة الفورية</p>
+              <p class="empty-title">BridgeCall جاهز للترجمة الفورية</p>
               <p class="empty-desc">اختر أي لغتين، ثم اكتب أو تحدث أو اضغط على إحدى العبارات السريعة بالأسفل.</p>
             </div>
           </div>
@@ -579,7 +581,7 @@
               </label>
               <label class="field">
                 <span>عنوان الغرفة</span>
-                <input type="text" id="rtcTitleInput" placeholder="مكالمة همزة وصل الآمنة" />
+                <input type="text" id="rtcTitleInput" placeholder="مكالمة BridgeCall الآمنة" />
               </label>
               <label class="field">
                 <span>نوع المكالمة</span>
@@ -725,6 +727,12 @@
       </div>
     </div>
   </div>
+
+  <footer class="app-footer" style="text-align:center;padding:18px 14px 28px;font-size:0.82rem;color:var(--ink-muted)">
+    <span dir="ltr">© 2026 <strong>BridgeCall</strong> — All Rights Reserved.</span>
+    · ملكية فكرية مسجلة باسم <strong dir="ltr">Ramy (Ramy1000)</strong>
+    · <a href="/about.html" style="color:var(--teal);font-weight:700;text-decoration:none">الملف التعريفي وحقوق الملكية</a>
+  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/app.js"></script>

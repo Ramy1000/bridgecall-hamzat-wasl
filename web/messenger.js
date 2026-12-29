@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BridgeCall (همزة وصل) v2.0 — Phone-Linked Multilingual Messenger
+ * BridgeCall v2.0 — Phone-Linked Multilingual Messenger
  * WhatsApp/Messenger-style accounts tied to phone numbers, search by phone/@handle,
  * auto-translated messages & smart voice notes, uncompressed file sharing with
  * built-in sandboxed preview & SHA-256 checksum, pinned decisions vault,

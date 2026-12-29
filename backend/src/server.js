@@ -205,7 +205,7 @@ function exportTranscript(call, format = 'txt') {
     };
   }
   const header = [
-    `BridgeCall (همزة وصل) — Transcript`,
+    `BridgeCall — Transcript`,
     `Title: ${call.title}`,
     `Mode: ${call.mode}`,
     `Languages: ${call.sourceLang} ⇄ ${call.targetLang}`,
@@ -331,14 +331,30 @@ function createBridgeServer({
       if (req.method === 'GET' && pathname === '/api/health') {
         sendJson(res, 200, {
           ok: true,
-          service: 'BridgeCall (همزة وصل)',
+          service: 'BridgeCall',
           version: '2.0.0',
+          owner: 'Ramy (Ramy1000)',
+          copyright: '© 2026 Ramy (Ramy1000). All Rights Reserved.',
           providers: getProviderStatus(),
           pipeline: pipeline.getStats(),
           rooms: roomManager.getStats(),
           callsCount: db.countCalls(),
           contactsCount: db.countContacts(),
           timestamp: new Date().toISOString(),
+        });
+        return;
+      }
+
+      if (req.method === 'GET' && pathname === '/api/about') {
+        sendJson(res, 200, {
+          appName: 'BridgeCall',
+          version: '2.0.0',
+          owner: 'Ramy (Ramy1000)',
+          contact: 'alpatolprint@gmail.com',
+          repository: 'https://github.com/Ramy1000/bridgecall-hamzat-wasl',
+          license: 'All Rights Reserved — Proprietary',
+          copyrightYear: 2026,
+          noticeUrl: '/about.html',
         });
         return;
       }
@@ -1895,7 +1911,7 @@ function createBridgeServer({
 if (require.main === module) {
   const { server } = createBridgeServer();
   server.listen(config.port, config.host, () => {
-    console.log(`BridgeCall (همزة وصل) server running at http://${config.host}:${config.port}`);
+    console.log(`BridgeCall server running at http://${config.host}:${config.port}`);
     console.log(`Provider status:`, getProviderStatus());
   });
 }

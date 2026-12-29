@@ -24,3 +24,7 @@ android/dist/*.apk
 Thumbs.db
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
+
+# Local Google Cloud / Firebase generated config
+.firebaserc
+firebase-applet-config.json

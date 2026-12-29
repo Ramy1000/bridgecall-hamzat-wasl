@@ -774,7 +774,7 @@ function createMessengerStore(sqliteDb, { fileStore = null } = {}) {
         originalName: 'tokyo-project-notes.txt',
         mimeType: 'text/plain; charset=utf-8',
         buffer: Buffer.from(
-          'همزة وصل · ملخص اجتماع طوكيو\n\n1. موعد التسليم النهائي: 15 يناير.\n2. إرسال قائمة الأسعار بعد المراجعة.\n3. اختبار مكالمة الفيديو الآمنة ببصمة SAS.',
+          'BridgeCall · ملخص اجتماع طوكيو\n\n1. موعد التسليم النهائي: 15 يناير.\n2. إرسال قائمة الأسعار بعد المراجعة.\n3. اختبار مكالمة الفيديو الآمنة ببصمة SAS.',
           'utf8'
         ),
       });

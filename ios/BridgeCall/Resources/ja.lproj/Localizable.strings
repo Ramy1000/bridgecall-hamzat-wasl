@@ -1,0 +1,6 @@
+"app_name" = "BridgeCall";
+"tab_bridge" = "対面通訳";
+"tab_call" = "通話";
+"tab_library" = "録音一覧";
+"tab_settings" = "設定";
+"consent_notice" = "お知らせ：この通話は録音されています。通話を続けることで、録音に同意したことになります。";

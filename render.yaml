@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: bridgecall-hamzat-wasl
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /tmp/bridgecall-data
+      - key: ENABLE_DEMO_SEED
+        value: "true"
+      - key: TRANSLATION_PROVIDER
+        value: auto

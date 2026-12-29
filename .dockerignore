@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+data/
+android/
+ios/
+node_modules/
+*.sqlite*
+.DS_Store

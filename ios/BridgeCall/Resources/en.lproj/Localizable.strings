@@ -1,0 +1,6 @@
+"app_name" = "BridgeCall";
+"tab_bridge" = "Live Bridge";
+"tab_call" = "Live Call";
+"tab_library" = "Library";
+"tab_settings" = "Settings";
+"consent_notice" = "Notice: This call is now being recorded. By staying on the line, you consent to the recording.";

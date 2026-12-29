@@ -1,0 +1,21 @@
+{
+  "name": "همزة وصل · BridgeCall",
+  "short_name": "همزة وصل",
+  "description": "الترجمة الفورية وتسجيل الجلسات والمكالمات بموافقة الطرفين عبر 14 لغة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f2ec",
+  "theme_color": "#0b7a7f",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b7a7f'/%3E%3Ccircle cx='96' cy='96' r='54' fill='none' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M42 96h108M96 42a84 84 0 0 1 0 108M96 42a84 84 0 0 0 0 108' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

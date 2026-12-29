@@ -1,0 +1,25 @@
+name: BridgeCall
+options:
+  bundleIdPrefix: com.bridgecall
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ar
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    PRODUCT_NAME: BridgeCall
+    DISPLAY_NAME: "همزة وصل · BridgeCall"
+targets:
+  BridgeCall:
+    type: application
+    platform: iOS
+    sources:
+      - path: BridgeCall
+      - path: Resources
+    settings:
+      base:
+        INFOPLIST_FILE: BridgeCall/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: YES

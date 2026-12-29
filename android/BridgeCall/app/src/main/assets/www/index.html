@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>همزة وصل · BridgeCall</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .app-shell { padding: 12px 10px 24px; }
+    .topbar { margin-bottom: 10px; gap: 8px; flex-wrap: nowrap; }
+    .brand { gap: 8px; min-width: 0; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0; }
+    .brand-title { font-size: 1.05rem; white-space: nowrap; }
+    .brand-en { font-size: 0.72rem; }
+    .brand-subtitle { display: none; }
+    .status-pill { padding: 5px 10px; font-size: 0.72rem; white-space: nowrap; }
+    .icon-circle { width: 32px; height: 32px; }
+    .nav-tabs { position: sticky; top: 4px; z-index: 30; gap: 4px; padding: 4px; overflow-x: hidden; }
+    .nav-tab { flex: 1 1 0; padding: 9px 6px; font-size: 0.78rem; min-width: 0; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">همزة وصل <span class="brand-en">v1.6</span></h1>
+          <p class="brand-subtitle">الترجمة الفورية وتسجيل الجلسات بموافقة الطرفين</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-circle" id="themeToggleBtn" type="button" aria-label="تبديل المظهر">☾</button>
+        <div class="status-pill online" id="statusPill">
+          <span class="status-dot"></span>
+          <span id="statusText">جاهز · محلي</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="bridge" type="button">اللقاء المباشر</button>
+      <button class="nav-tab" data-tab="call" type="button">جلسة مسجّلة</button>
+      <button class="nav-tab" data-tab="library" type="button">المحفوظات</button>
+      <button class="nav-tab" data-tab="settings" type="button">الإعدادات</button>
+    </nav>
+
+    <main>
+      <!-- Tab 1: Face-to-Face -->
+      <section class="panel active" id="panel-bridge">
+        <div class="bridge-layout">
+          <div class="speaker-card speaker-target" id="targetCard">
+            <div class="speaker-header">
+              <div class="speaker-role-wrap">
+                <span class="role-dot blue"></span>
+                <span class="speaker-role">الطرف الآخر</span>
+              </div>
+              <div class="speaker-controls">
+                <select id="f2fTargetLang"></select>
+                <button class="btn btn-soft btn-sm" id="flipBtn" type="button">↻ قلب</button>
+              </div>
+            </div>
+            <div class="speaker-input-row">
+              <input type="text" id="f2fTargetInput" placeholder="اكتب أو تحدث بلغة الطرف الآخر..." />
+              <button class="btn btn-icon-square" id="f2fTargetMic" type="button" aria-label="ميكروفون الطرف الآخر">🎙</button>
+              <button class="btn btn-blue" id="f2fTargetSend" type="button">ترجم</button>
+            </div>
+          </div>
+
+          <div class="bridge-toolbar">
+            <button class="btn btn-soft btn-sm" id="swapBtn" type="button">⇄ تبديل اللغتين</button>
+            <button class="btn btn-soft btn-sm" id="saveF2FBtn" type="button">حفظ الجلسة</button>
+            <button class="btn btn-ghost btn-sm" id="clearF2FBtn" type="button">مسح</button>
+          </div>
+
+          <div class="conversation-feed" id="f2fFeed"></div>
+
+          <div class="phrase-bar">
+            <div class="phrase-cats" id="phraseCats">
+              <button class="cat-pill active" data-cat="all" type="button">الكل</button>
+              <button class="cat-pill" data-cat="greeting" type="button">تحيات</button>
+              <button class="cat-pill" data-cat="travel" type="button">سفر</button>
+              <button class="cat-pill" data-cat="business" type="button">عمل</button>
+              <button class="cat-pill" data-cat="emergency" type="button">طوارئ</button>
+            </div>
+            <div class="quick-phrases" id="quickPhrases"></div>
+          </div>
+
+          <div class="speaker-card speaker-source">
+            <div class="speaker-header">
+              <div class="speaker-role-wrap">
+                <span class="role-dot teal"></span>
+                <span class="speaker-role">أنت</span>
+              </div>
+              <select id="f2fSourceLang"></select>
+            </div>
+            <div class="speaker-input-row">
+              <input type="text" id="f2fSourceInput" placeholder="اكتب أو تحدث بلغتك..." />
+              <button class="btn btn-icon-square" id="f2fSourceMic" type="button" aria-label="ميكروفونك">🎙</button>
+              <button class="btn btn-primary" id="f2fSourceSend" type="button">ترجم</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Consent-based Recorded Session / Call -->
+      <section class="panel" id="panel-call">
+        <div class="card-stack">
+          <div class="surface-card">
+            <h2 class="section-title">جلسة / مكالمة مترجمة ومسجّلة</h2>
+            <p class="section-desc">يُذاع إشعار التسجيل بوضوح بلغة الطرفين عبر نطق الهاتف قبل بدء تسجيل الميكروفون.</p>
+
+            <div class="contacts-bar">
+              <div class="contacts-head">
+                <span class="contacts-label">جهات الاتصال السريعة</span>
+              </div>
+              <div class="contacts-chips" id="contactsChips"></div>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>عنوان الجلسة</span>
+                <input type="text" id="callTitleInput" placeholder="مثال: اجتماع شراكة طوكيو" />
+              </label>
+              <label class="field">
+                <span>رقم الهاتف (كشف اللغة تلقائياً)</span>
+                <input type="tel" id="callPhoneInput" dir="ltr" value="+81355501928" />
+              </label>
+              <label class="field">
+                <span>لغتك</span>
+                <select id="callSourceLang"></select>
+              </label>
+              <label class="field">
+                <span>لغة الطرف الآخر</span>
+                <select id="callTargetLang"></select>
+              </label>
+            </div>
+
+            <div class="consent-box">
+              <div class="consent-box-header">
+                <span class="consent-badge">✓ إشعار التسجيل التلقائي للطرفين</span>
+                <button class="btn btn-soft btn-sm" id="previewConsentBtn" type="button">استماع للإشعارين</button>
+              </div>
+              <div id="consentList" class="consent-list" style="margin-top:8px"></div>
+            </div>
+
+            <div class="call-status-top" style="margin-bottom:10px">
+              <span class="call-timer" id="recTimer">00:00</span>
+              <span class="badge badge-rec hidden" id="recBadge">● جاري التسجيل</span>
+            </div>
+
+            <div class="sidebar-actions">
+              <button class="btn btn-amber" id="startRecBtn" type="button">إذاعة الإشعار وبدء التسجيل</button>
+              <button class="btn btn-danger hidden" id="stopRecBtn" type="button">إيقاف التسجيل وحفظه</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h3 class="subsection-title" style="margin-bottom:10px">إضافة جملة للترجمة المباشرة</h3>
+            <div class="utterance-bar">
+              <select id="uttSpeaker">
+                <option value="source">أنت</option>
+                <option value="target">الطرف الآخر</option>
+              </select>
+              <input type="text" id="uttInput" placeholder="اكتب ما قيل..." />
+              <button class="btn btn-primary" id="uttSendBtn" type="button">إرسال</button>
+            </div>
+            <div class="conversation-feed" id="callFeed" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Saved Library -->
+      <section class="panel" id="panel-library">
+        <div class="card-stack">
+          <div class="stats-strip" id="statsStrip"></div>
+          <div class="surface-card">
+            <div class="library-toolbar" style="margin-bottom:12px">
+              <input type="search" id="libSearch" placeholder="ابحث في المحفوظات والنصوص..." />
+            </div>
+            <div id="libList" class="calls-list" style="max-height:none"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Settings & 14 Languages -->
+      <section class="panel" id="panel-settings">
+        <div class="card-stack">
+          <div class="surface-card">
+            <h2 class="section-title">إعدادات الصوت ونبرة المتحدث</h2>
+            <p class="section-desc">اضبط نبرة الصوت لتقارب صوت المتحدث (عميق / طبيعي / ناعم)، وتأكد من تثبيت حزم صوت اللغات على الهاتف.</p>
+            <div class="form-grid" style="margin-top:10px">
+              <label class="field">
+                <span>نبرة الصوت (Voice Tone)</span>
+                <select id="toneSelect">
+                  <option value="normal">طبيعي (Normal)</option>
+                  <option value="deep">عميق / أغلظ (Deep)</option>
+                  <option value="bright">ناعم / أرفع (Bright)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>درجة النبرة (<span id="pitchVal">1.00</span>)</span>
+                <input type="range" id="pitchSlider" min="0.70" max="1.35" step="0.05" value="1.0" />
+              </label>
+              <label class="field">
+                <span>سرعة النطق (<span id="rateVal">1.00x</span>)</span>
+                <input type="range" id="rateSlider" min="0.65" max="1.4" step="0.05" value="1.0" />
+              </label>
+              <label class="field">
+                <span>النطق التلقائي بعد الترجمة</span>
+                <select id="autoSpeakSelect">
+                  <option value="true">مفعّل — ينطق الترجمة فوراً</option>
+                  <option value="false">متوقف — نص فقط</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn btn-primary btn-sm" id="testVoiceBtn" type="button">تجربة الصوت الآن</button>
+              <button class="btn btn-soft btn-sm" id="installVoicesBtn" type="button">تثبيت أصوات اللغات</button>
+              <button class="btn btn-soft btn-sm" id="openTtsSettingsBtn" type="button">إعدادات النطق في الهاتف</button>
+            </div>
+            <p class="section-desc" id="ttsDiagInfo" style="margin-top:10px"></p>
+          </div>
+
+          <div class="surface-card">
+            <h2 class="section-title">الترجمة السحابية والخادم (اختياري)</h2>
+            <p class="section-desc">الترجمة الفورية تعمل تلقائياً عبر الإنترنت بدون أي مفتاح، ويمكنك إضافة مفتاح Gemini لترجمة أدق للعامية المصرية.</p>
+            <div class="form-grid" style="margin-top:10px">
+              <label class="field">
+                <span>مفتاح Gemini API (اختياري — يُحفظ على هاتفك فقط)</span>
+                <input type="password" id="geminiKeyInput" dir="ltr" placeholder="AIza..." />
+              </label>
+              <label class="field">
+                <span>عنوان سيرفر BridgeCall (اختياري)</span>
+                <input type="text" id="serverUrlInput" dir="ltr" placeholder="https://your-server.com" />
+              </label>
+            </div>
+            <button class="btn btn-primary btn-sm" id="saveSettingsBtn" type="button">حفظ الإعدادات</button>
+            <p class="section-desc" id="deviceInfo" style="margin-top:10px"></p>
+          </div>
+
+          <div class="surface-card">
+            <h2 class="section-title">دليل اللغات المدعومة (14)</h2>
+            <div class="languages-grid" id="langsGrid" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="android-app.js"></script>
+</body>
+</html>

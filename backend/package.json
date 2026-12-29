@@ -1,0 +1,16 @@
+{
+  "name": "bridgecall-backend",
+  "version": "1.0.0",
+  "description": "BridgeCall (همزة وصل) — Consent-based multilingual call recording and instant translation server",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Runtime data & SQLite databases
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Android build artifacts & local keystore
+android/BridgeCall/build/
+android/BridgeCall/debug.keystore
+android/dist/*.apk
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/

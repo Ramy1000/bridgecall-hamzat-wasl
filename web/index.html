@@ -21,7 +21,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M3 12h18"></path>
             <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
@@ -30,7 +30,7 @@
         </div>
         <div class="brand-text">
           <h1 class="brand-title" dir="ltr">BridgeCall</h1>
-          <p class="brand-subtitle">الترجمة الفورية والتواصل الواضح عبر 14 لغة عالمية</p>
+          <p class="brand-subtitle">ترجمة فورية ومراسلة ومكالمات آمنة</p>
         </div>
       </div>
 
@@ -46,131 +46,135 @@
         </button>
         <div class="status-pill" id="serverStatus">
           <span class="status-dot"></span>
-          <span id="serverStatusText">جاري الاتصال...</span>
+          <span id="serverStatusText">متصل</span>
         </div>
       </div>
     </header>
 
-    <!-- Primary Segmented Navigation -->
+    <!-- Primary Navigation -->
     <nav class="nav-tabs" role="tablist" aria-label="الأقسام الرئيسية">
       <button class="nav-tab active" role="tab" aria-selected="true" data-tab="messenger" id="tabMessenger">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
-        <span>المحادثات</span>
+        <span>شات</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="bridge" id="tabBridge">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
           <circle cx="9" cy="7" r="4"></circle>
           <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
           <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
         </svg>
-        <span>اللقاء المباشر</span>
+        <span>مباشر</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="rtc" id="tabRtc">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="23 7 16 12 23 17 23 7"></polygon>
           <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
         </svg>
-        <span>مكالمة إنترنت</span>
+        <span>فيديو</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="call" id="tabCall">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
         </svg>
-        <span>مكالمة هاتفية</span>
+        <span>اتصال</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="library" id="tabLibrary">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 7v10M22 12h-2"></path>
         </svg>
-        <span>التسجيلات</span>
+        <span>السجل</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="settings" id="tabSettings">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
-        <span>الإعدادات</span>
+        <span>ضبط</span>
       </button>
     </nav>
 
     <main class="main-content">
-      <!-- Tab 0: Phone-Linked Messenger (WhatsApp/Messenger + Smart Vault + Translated Voice Notes) -->
+      <!-- Tab 0: Phone-Linked Messenger -->
       <section class="panel active" id="panel-messenger" role="tabpanel" aria-labelledby="tabMessenger">
-        <!-- View A: Phone OTP Sign-In -->
+        <!-- View A: Minimal WhatsApp-style Phone Sign-In -->
         <div id="msgAuthView" class="msg-auth-wrap">
           <div class="surface-card msg-auth-card">
-            <div class="msg-auth-head">
-              <div class="brand-mark" aria-hidden="true">💬</div>
-              <div>
-                <h2 class="section-title">سجّل حسابك برقم هاتفك</h2>
-                <p class="section-desc">ابحث عن أي شخص برقمه أو معرّفه <code>@handle</code>، أرسل رسائل وملفات أصلية بدون ضغط، وفويس يُترجم تلقائياً — ومكالمات صوت/فيديو آمنة.</p>
+            <div class="msg-auth-hero">
+              <div class="brand-mark lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+                  <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+                </svg>
               </div>
+              <h2 class="section-title" style="margin:10px 0 4px">تسجيل الدخول برقم الهاتف</h2>
+              <p class="section-desc">شات مترجم تلقائياً · ملفات بجودتها الأصلية · مكالمات آمنة</p>
             </div>
 
-            <div class="msg-diff-pills">
-              <span class="badge badge-consent">📁 ملفات أصلية + معاينة داخلية</span>
-              <span class="badge badge-consent">🎤 فويس مترجم نصاً وصوتاً</span>
-              <span class="badge badge-consent">📌 سجل قرارات ومهام</span>
-              <span class="badge badge-consent">🔒 إخفاء الرقم + قفل محادثة</span>
-            </div>
-
-            <div id="msgStepPhone" class="form-grid" style="margin-top:16px">
+            <div id="msgStepPhone" class="msg-login-form">
               <label class="field">
                 <span>رقم هاتفك</span>
                 <input type="tel" id="msgPhoneInput" dir="ltr" placeholder="+201001112222" value="+201001112222" />
               </label>
-              <label class="field">
-                <span>اسمك الظاهر</span>
-                <input type="text" id="msgDisplayNameInput" placeholder="أحمد حسن" value="أحمد حسن" />
-              </label>
-              <label class="field">
-                <span>معرّف اختياري (@handle)</span>
-                <input type="text" id="msgHandleInput" dir="ltr" placeholder="ahmed" />
-              </label>
-              <label class="field">
-                <span>لغتك الأساسية</span>
-                <select id="msgLangSelect"></select>
-              </label>
-              <div style="grid-column:1 / -1">
-                <button class="btn btn-primary btn-lg" id="msgRequestOtpBtn" type="button" style="width:100%">إرسال كود التحقق والدخول</button>
-              </div>
+
+              <details class="msg-login-more">
+                <summary>بيانات الحساب (الاسم / اللغة / المعرّف)</summary>
+                <div class="form-grid" style="margin-top:10px;margin-bottom:0">
+                  <label class="field">
+                    <span>الاسم الظاهر</span>
+                    <input type="text" id="msgDisplayNameInput" placeholder="أحمد حسن" value="أحمد حسن" />
+                  </label>
+                  <label class="field">
+                    <span>لغتك</span>
+                    <select id="msgLangSelect"></select>
+                  </label>
+                  <label class="field" style="grid-column:1 / -1">
+                    <span>معرّف اختياري (@handle)</span>
+                    <input type="text" id="msgHandleInput" dir="ltr" placeholder="ahmed" />
+                  </label>
+                </div>
+              </details>
+
+              <button class="btn btn-primary btn-lg" id="msgRequestOtpBtn" type="button" style="width:100%">متابعة</button>
+              <p class="msg-demo-hint">للتجربة: <bdi dir="ltr">+201001112222</bdi> ثم ابحث عن <bdi dir="ltr">+81355501928</bdi></p>
             </div>
 
-            <div id="msgStepOtp" class="hidden" style="margin-top:16px">
+            <div id="msgStepOtp" class="hidden" style="margin-top:14px">
               <div class="msg-otp-banner" id="msgOtpBanner"></div>
-              <div class="form-grid" style="margin-top:12px">
-                <label class="field" style="grid-column:1 / -1">
-                  <span>أدخل رمز التحقق (6 أرقام)</span>
-                  <input type="text" id="msgOtpInput" dir="ltr" maxlength="6" placeholder="000000" style="text-align:center;font-size:1.3rem;letter-spacing:0.25em;font-weight:800" />
+              <div class="msg-login-form" style="margin-top:12px">
+                <label class="field">
+                  <span>رمز التحقق (6 أرقام)</span>
+                  <input type="text" id="msgOtpInput" dir="ltr" maxlength="6" placeholder="000000" style="text-align:center;font-size:1.35rem;letter-spacing:0.25em;font-weight:800" />
                 </label>
-                <button class="btn btn-ghost" id="msgBackToPhoneBtn" type="button">تغيير الرقم</button>
-                <button class="btn btn-primary btn-lg" id="msgVerifyOtpBtn" type="button">تأكيد والدخول للمحادثات</button>
+                <button class="btn btn-primary btn-lg" id="msgVerifyOtpBtn" type="button" style="width:100%">تأكيد الدخول</button>
+                <button class="btn btn-ghost" id="msgBackToPhoneBtn" type="button" style="width:100%">تغيير الرقم</button>
               </div>
             </div>
-
-            <p class="msg-demo-hint">💡 للتجربة السريعة: أدخل <code>+201001112222</code> ثم ابحث عن <code>+81355501928</code> (Kenji) أو <code>@sarah</code> أو <code>@marie</code>.</p>
           </div>
         </div>
 
         <!-- View B: Full Split-Pane Messenger Workspace -->
         <div id="msgAppView" class="msg-shell hidden">
-          <!-- Sidebar: Profile + Phone Search + Conversations -->
+          <!-- Sidebar: Profile + Search + Conversations -->
           <aside class="surface-card msg-sidebar">
             <div class="msg-me-bar">
               <div class="msg-avatar" id="msgMeAvatar">أ</div>
               <div class="msg-me-info">
                 <strong id="msgMeName">—</strong>
-                <span id="msgMeMeta" dir="ltr">—</span>
+                <span id="msgMeMeta"><bdi dir="ltr">—</bdi></span>
               </div>
-              <button class="mini-btn" id="msgPrivacyBtn" type="button" title="إظهار أو إخفاء رقمي في البحث">🔓</button>
-              <button class="mini-btn" id="msgLogoutBtn" type="button" title="تسجيل الخروج">خروج</button>
+              <button class="wa-icon-btn" id="msgPrivacyBtn" type="button" title="إظهار أو إخفاء رقمي في البحث">🔓</button>
+              <button class="wa-icon-btn" id="msgLogoutBtn" type="button" title="تسجيل الخروج">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </button>
             </div>
 
             <div class="msg-search-box">
-              <input type="search" id="msgUserSearchInput" placeholder="ابحث برقم هاتف (+81...) أو @handle" />
+              <input type="search" id="msgUserSearchInput" placeholder="ابحث بالرقم أو @handle..." />
             </div>
             <div id="msgSearchResults" class="msg-search-results hidden"></div>
 
@@ -181,39 +185,52 @@
           <section class="surface-card msg-chat-pane">
             <div id="msgEmptyChat" class="empty-state msg-empty-center">
               <div class="empty-icon">💬</div>
-              <h3 class="section-title">اختر محادثة أو ابحث برقم هاتف</h3>
-              <p class="empty-desc">ابحث عن أي مستخدم برقم تليفونه في الشريط الجانبي لبدء شات مترجم، إرسال ملفات أصلية مع معاينة، أو مكالمة فيديو مشفّرة.</p>
+              <h3 class="section-title">اختر محادثة للبدء</h3>
+              <p class="empty-desc">ابحث برقم هاتف في القائمة الجانبية لبدء شات مترجم أو مكالمة آمنة.</p>
             </div>
 
             <div id="msgActiveChat" class="msg-active-chat hidden">
+              <!-- Single Clean 56px WhatsApp Chat Header -->
               <header class="msg-chat-header">
                 <div class="msg-peer-head">
-                  <button class="mini-btn msg-back-btn" id="msgMobileBackBtn" type="button" title="العودة للمحادثات" aria-label="العودة">←</button>
-                  <div class="msg-avatar" id="msgPeerAvatar">؟</div>
-                  <div>
-                    <div class="msg-peer-name-row">
-                      <strong id="msgPeerName">—</strong>
-                      <span class="badge badge-consent" id="msgPeerLangBadge">—</span>
-                    </div>
+                  <button class="wa-icon-btn msg-back-btn" id="msgMobileBackBtn" type="button" title="رجوع" aria-label="رجوع">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <div class="msg-avatar sm" id="msgPeerAvatar">؟</div>
+                  <div class="msg-peer-text">
+                    <strong id="msgPeerName">—</strong>
                     <span class="msg-peer-status" id="msgPeerStatus">—</span>
                   </div>
                 </div>
                 <div class="msg-header-actions">
-                  <button class="mini-btn" id="msgChatSearchToggleBtn" type="button" title="بحث داخل المحادثة">🔍</button>
-                  <button class="mini-btn" id="msgCallAudioBtn" type="button" title="مكالمة صوتية آمنة">📞</button>
-                  <button class="mini-btn" id="msgCallVideoBtn" type="button" title="مكالمة فيديو آمنة">🎥</button>
-                  <button class="mini-btn" id="msgDrawerToggleBtn" type="button" title="الملفات والقرارات والخصوصية">📂 الملفات</button>
+                  <span class="badge badge-consent msg-peer-lang-chip" id="msgPeerLangBadge">—</span>
+                  <button class="wa-icon-btn" id="msgCallVideoBtn" type="button" title="مكالمة فيديو" aria-label="مكالمة فيديو">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                  </button>
+                  <button class="wa-icon-btn" id="msgCallAudioBtn" type="button" title="مكالمة صوتية" aria-label="مكالمة صوتية">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </button>
+                  <button class="wa-icon-btn" id="msgHeaderMoreBtn" type="button" title="المزيد" aria-label="المزيد">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                </div>
+
+                <!-- Clean Overflow Dropdown Menu -->
+                <div class="wa-dropdown hidden" id="msgHeaderMenu">
+                  <button type="button" id="msgChatSearchToggleBtn">🔍 بحث في الرسائل</button>
+                  <button type="button" id="msgDrawerToggleBtn">📂 الملفات والقرارات</button>
+                  <button type="button" id="msgOpenPrivacyDrawerBtn">🔒 الخصوصية وقفل الشات</button>
                 </div>
               </header>
 
               <div id="msgInChatSearchBar" class="msg-inchat-search hidden">
-                <input type="search" id="msgInChatSearchInput" placeholder="ابحث داخل رسائل هذه المحادثة..." />
+                <input type="search" id="msgInChatSearchInput" placeholder="ابحث داخل الرسائل..." />
                 <button class="mini-btn" id="msgInChatSearchCloseBtn" type="button">إغلاق</button>
               </div>
 
               <div id="msgLockOverlay" class="msg-lock-overlay hidden">
                 <div class="msg-lock-box">
-                  <h3>🔒 هذه المحادثة مقفلة برمز سري</h3>
+                  <h3>🔒 المحادثة مقفلة برمز سري</h3>
                   <input type="password" id="msgUnlockPinInput" dir="ltr" placeholder="أدخل الرمز السري" />
                   <button class="btn btn-primary" id="msgUnlockPinBtn" type="button">فتح المحادثة</button>
                 </div>
@@ -226,30 +243,51 @@
                 <button class="mini-btn" id="msgReplyCancelBtn" type="button">✕</button>
               </div>
 
-              <div class="msg-composer">
-                <div class="msg-composer-tools">
-                  <button class="mini-btn" id="msgEmojiBtn" type="button" title="مكتبة الإيموجي">😀 إيموجي</button>
-                  <button class="mini-btn" id="msgGifBtn" type="button" title="مكتبة GIF والملصقات المتحركة">🎬 GIF</button>
-                  <label class="mini-btn" title="إرسال ملف أو صورة بالجودة الأصلية بدون ضغط" style="cursor:pointer">
-                    📎 ملف
-                    <input type="file" id="msgFileInput" class="hidden" />
-                  </label>
-                  <button class="mini-btn" id="msgVoiceNoteBtn" type="button" title="تسجيل رسالة صوتية + ترجمتها">🎤 فويس</button>
-                  <button class="mini-btn" id="msgDictateBtn" type="button" title="قلها بصوتك وتترجم لنص للطرف الآخر">✨ إملاء</button>
+              <!-- Clean Attachment Popover Sheet (opened by 📎 button) -->
+              <div id="msgAttachSheet" class="wa-attach-sheet hidden">
+                <label class="wa-attach-item" style="cursor:pointer">
+                  <span class="wa-attach-icon" style="background:#0a6c61">📎</span>
+                  <span>ملف أصلي</span>
+                  <input type="file" id="msgFileInput" class="hidden" />
+                </label>
+                <button type="button" class="wa-attach-item" id="msgGifBtn">
+                  <span class="wa-attach-icon" style="background:#7c3aed">🎬</span>
+                  <span>GIF / ملصق</span>
+                </button>
+                <button type="button" class="wa-attach-item" id="msgDictateBtn">
+                  <span class="wa-attach-icon" style="background:#d97706">✨</span>
+                  <span>إملاء مترجم</span>
+                </button>
+                <div class="wa-attach-opts">
                   <select id="msgPrioritySelect" class="msg-priority-select" title="أولوية الرسالة">
-                    <option value="normal">عادي</option>
-                    <option value="important">مهم</option>
-                    <option value="urgent">عاجل</option>
+                    <option value="normal">أولوية: عادي</option>
+                    <option value="important">أولوية: مهم</option>
+                    <option value="urgent">أولوية: عاجل</option>
                   </select>
-                  <label class="msg-nofwd-toggle" title="منع إعادة توجيه الرسائل الحساسة">
+                  <label class="msg-nofwd-toggle">
                     <input type="checkbox" id="msgNoForwardCheck" />
-                    <span>🚫</span>
+                    <span>منع إعادة التوجيه</span>
                   </label>
                 </div>
-                <div class="msg-composer-row">
-                  <input type="text" id="msgTextInput" placeholder="اكتب رسالة... تُترجم تلقائياً بلغة الطرف الآخر" />
-                  <button class="btn btn-primary msg-send-btn" id="msgSendBtn" type="button" aria-label="إرسال">➤</button>
+              </div>
+
+              <!-- Single Clean WhatsApp Floating Pill Composer -->
+              <div class="msg-composer">
+                <div class="wa-pill-wrap">
+                  <button class="wa-pill-icon" id="msgEmojiBtn" type="button" title="إيموجي" aria-label="إيموجي">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </button>
+                  <input type="text" id="msgTextInput" placeholder="رسالة" autocomplete="off" />
+                  <button class="wa-pill-icon" id="msgAttachToggleBtn" type="button" title="إرفاق ملف أو GIF أو خيارات" aria-label="إرفاق">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
                 </div>
+                <button class="wa-fab-btn" id="msgVoiceNoteBtn" type="button" title="تسجيل رسالة صوتية مترجمة" aria-label="فويس">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </button>
+                <button class="wa-fab-btn primary hidden" id="msgSendBtn" type="button" title="إرسال" aria-label="إرسال">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
               </div>
             </div>
           </section>
@@ -564,6 +602,19 @@
             </div>
             <div class="languages-grid" id="languagesGrid"></div>
           </div>
+
+          <div class="surface-card">
+            <h2 class="section-title">حول BridgeCall وحقوق الملكية</h2>
+            <p class="section-desc" style="margin-bottom:12px">
+              <span dir="ltr">© 2026 <strong>BridgeCall</strong> — All Rights Reserved.</span><br />
+              ملكية فكرية مسجلة باسم <strong dir="ltr">Ramy Loutfy</strong><br />
+              <span dir="ltr" style="font-size:0.86rem;color:var(--ink-muted)">alpatolprint@gmail.com</span>
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a href="/about.html" class="btn btn-soft btn-sm">الملف التعريفي وحقوق الملكية</a>
+              <a href="/downloads/BridgeCall-v2.0.apk" download class="btn btn-primary btn-sm">تحميل تطبيق أندرويد (APK)</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -730,13 +781,6 @@
       </div>
     </div>
   </div>
-
-  <footer class="app-footer" style="text-align:center;padding:18px 14px 28px;font-size:0.82rem;color:var(--ink-muted)">
-    <span dir="ltr">© 2026 <strong>BridgeCall</strong> — All Rights Reserved.</span>
-    · ملكية فكرية مسجلة باسم <strong dir="ltr">Ramy Loutfy</strong>
-    · <a href="/about.html" style="color:var(--teal);font-weight:700;text-decoration:none">الملف التعريفي وحقوق الملكية</a>
-    · <a href="/downloads/BridgeCall-v2.0.apk" download style="color:var(--teal);font-weight:700;text-decoration:none">تحميل تطبيق أندرويد APK</a>
-  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/app.js"></script>

@@ -1325,7 +1325,7 @@ audio {
   display: grid;
   place-items: center;
   padding: 16px;
-  z-index: 90;
+  z-index: 110;
 }
 
 .modal-card {
@@ -1349,15 +1349,20 @@ audio {
 
 .toast {
   position: fixed;
-  bottom: 22px;
+  top: 14px;
+  bottom: auto;
   inset-inline-start: 50%;
-  transform: translateX(50%) translateY(18px);
+  transform: translateX(50%) translateY(-14px);
   background: var(--ink);
   color: var(--surface);
-  padding: 10px 18px;
+  padding: 7px 15px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   opacity: 0;
   pointer-events: none;
   box-shadow: var(--shadow-md);
@@ -2129,5 +2134,467 @@ html[data-theme="dark"] .msg-bubble-row.mine .msg-bubble .msg-trans {
   .app-footer {
     padding-bottom: 92px !important;
   }
+}
+
+/* ===== v2.2 Native WhatsApp-Grade Clean Layout (Zero Overlap at 360px / 412px / Desktop) ===== */
+.msg-auth-card {
+  max-width: 440px !important;
+  padding: 28px 24px !important;
+}
+.msg-auth-hero {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.brand-mark.lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.msg-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.msg-login-more {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.msg-login-more summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+/* Crisp icon buttons & dropdown */
+.wa-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease;
+}
+.wa-icon-btn:hover {
+  background: var(--teal-soft);
+}
+.msg-chat-header {
+  position: relative;
+  min-height: 58px;
+  padding: 8px 12px !important;
+  flex-wrap: nowrap !important;
+}
+.msg-peer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.msg-peer-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.msg-peer-text strong {
+  font-size: 0.96rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.msg-peer-status {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.msg-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.msg-peer-lang-chip {
+  font-size: 0.7rem !important;
+  padding: 3px 8px !important;
+  margin-inline-end: 2px;
+}
+.wa-dropdown {
+  position: absolute;
+  top: 56px;
+  inset-inline-end: 10px;
+  min-width: 195px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 65;
+}
+.wa-dropdown button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.wa-dropdown button:hover {
+  background: var(--teal-soft);
+}
+
+/* Clean WhatsApp-style bubbles + Tap-to-Reveal Action Strip */
+.msg-bubble {
+  max-width: min(82%, 480px);
+  padding: 8px 12px 6px !important;
+  cursor: pointer;
+  position: relative;
+}
+.msg-bubble .msg-body {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+.msg-bubble .msg-trans {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+}
+.msg-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+}
+.msg-bubble-time {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 3px;
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+  direction: ltr;
+}
+.wa-ticks {
+  margin-inline-start: 4px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--ink-muted);
+}
+.wa-ticks.read {
+  color: #38bdf8;
+}
+.msg-bubble-actions {
+  display: none !important;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-strong);
+  gap: 3px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.msg-bubble.show-actions .msg-bubble-actions {
+  display: flex !important;
+}
+.msg-bubble-actions button {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.92rem !important;
+  padding: 5px 2px !important;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.08) !important;
+}
+
+/* Crisp compact File Card */
+.msg-file-card {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 10px !important;
+  margin: 2px 0 6px !important;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.msg-file-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.msg-file-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.msg-file-info strong {
+  font-size: 0.86rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Single-row Floating Pill Composer */
+.msg-composer {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--surface-alt) !important;
+  border-top: 1px solid var(--border);
+}
+.wa-pill-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px 6px;
+  gap: 2px;
+}
+.wa-pill-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 9px 6px !important;
+  font-size: 0.95rem;
+}
+.wa-pill-icon {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wa-pill-icon:hover {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+.wa-fab-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0a6c61 0%, #10a37f 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(10, 108, 97, 0.3);
+}
+
+/* Attachment Popover Sheet */
+.wa-attach-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+}
+.wa-attach-item {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: 12px;
+}
+.wa-attach-item:hover {
+  background: var(--surface-alt);
+}
+.wa-attach-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.wa-attach-opts {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* True Native Full-Screen Mobile Layout (360px - 980px) */
+@media (max-width: 980px) {
+  .app-shell {
+    padding: 0 0 68px 0 !important;
+  }
+  .topbar {
+    min-height: 56px;
+    padding: 8px 14px !important;
+    margin-bottom: 0 !important;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    border-radius: 0 !important;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand-mark {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+  .brand-title {
+    font-size: 1.12rem !important;
+  }
+  .brand-subtitle {
+    display: none !important;
+  }
+  .topbar-actions {
+    gap: 6px !important;
+  }
+  .status-pill {
+    padding: 5px 9px !important;
+    font-size: 0.72rem !important;
+  }
+  #serverStatusText {
+    display: none !important;
+  }
+  .main-content {
+    padding: 10px 10px 0 !important;
+  }
+  .msg-sidebar {
+    border-radius: 16px !important;
+    padding: 12px !important;
+  }
+  .msg-peer-lang-chip {
+    display: none !important;
+  }
+
+  /* Full-Screen Native Chat Mode when a conversation is open */
+  .msg-shell.msg-chat-open .msg-chat-pane {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    z-index: 55 !important;
+  }
+  .msg-shell.msg-chat-open .msg-drawer:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    z-index: 70 !important;
+  }
+
+  /* Toast sits cleanly above bottom nav/composer on mobile — never blocks user name or header! */
+  .toast {
+    top: auto !important;
+    bottom: 78px !important;
+    z-index: 120 !important;
+    max-width: calc(100vw - 32px);
+    font-size: 0.78rem !important;
+    padding: 7px 14px !important;
+  }
+
+  /* Clean Bottom Nav Bar */
+  .nav-tabs {
+    height: 60px;
+    border-radius: 0 !important;
+    border-inline: 0 !important;
+    border-bottom: 0 !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .nav-tab {
+    font-size: 0.68rem !important;
+    gap: 3px !important;
+    padding: 5px 2px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ink-muted) !important;
+  }
+  .nav-tab.active {
+    background: var(--teal-soft) !important;
+    color: var(--teal-deep) !important;
+    box-shadow: none !important;
+  }
+  .msg-bubble {
+    max-width: 86% !important;
+  }
+}
+
+/* Desktop polish: hide mobile-only back arrow & clean drawer links */
+@media (min-width: 981px) {
+  .msg-back-btn {
+    display: none !important;
+  }
+}
+.msg-vault-item a.mini-btn {
+  text-decoration: none;
 }
 

@@ -197,10 +197,11 @@
     $('msgMeAvatar').textContent = (state.user.displayName || 'م').slice(0, 1).toUpperCase();
     $('msgMeAvatar').style.background = state.user.avatarColor || '#0b7a7f';
     $('msgMeName').textContent = state.user.displayName;
-    const handlePart = state.user.handle ? `@${state.user.handle} · ` : '';
-    $('msgMeMeta').textContent = `${handlePart}${state.user.phone}`;
+    const handlePart = state.user.handle ? `<bdi dir="ltr">@${esc(state.user.handle)}</bdi> · ` : '';
+    $('msgMeMeta').innerHTML = `${handlePart}<bdi dir="ltr">${esc(state.user.phone)}</bdi>`;
     const privBtn = $('msgPrivacyBtn');
-    privBtn.textContent = state.user.phoneVisible ? '🔓 رقم ظاهر' : '🔒 رقم مخفي';
+    privBtn.textContent = state.user.phoneVisible ? '🔓' : '🔒';
+    privBtn.title = state.user.phoneVisible ? 'رقمك ظاهر — اضغط للإخفاء' : 'رقمك مخفي — اضغط للإظهار';
   }
 
   async function loadConversations() {
@@ -316,7 +317,9 @@
       ? 'يكتب الآن...'
       : peer.online
         ? 'متصل الآن'
-        : `${peer.handle ? `<bdi dir="ltr">@${esc(peer.handle)}</bdi> · ` : ''}<bdi dir="ltr">${esc(peer.phone || '')}</bdi>`;
+        : peer.handle
+          ? `<bdi dir="ltr">@${esc(peer.handle)}</bdi>`
+          : `<bdi dir="ltr">${esc(peer.phone || '')}</bdi>`;
   }
 
   async function openConversation(conv) {
@@ -375,7 +378,7 @@
       const transText = !mine
         ? (transObj[myLang] || Object.values(transObj)[0] || '')
         : (Object.values(transObj)[0] || '');
-      const statusIcon = mine ? (m.readAt ? '✓✓ مقروءة' : m.deliveredAt ? '✓✓' : '✓') : '';
+      const statusIcon = mine ? (m.readAt ? '<span class="wa-ticks read">✓✓</span>' : m.deliveredAt ? '<span class="wa-ticks">✓✓</span>' : '<span class="wa-ticks">✓</span>') : '';
       const prioBadge = m.priority === 'urgent'
         ? '<span class="badge badge-rec">عاجل</span>'
         : m.priority === 'important'
@@ -390,19 +393,19 @@
           attHtml = `
             <div class="msg-voice-card">
               <audio controls preload="none" src="${esc(authFileUrl(att.previewUrl))}"></audio>
-              <span class="msg-file-meta">فويس · ${m.voiceDurationSec ? `${Math.round(m.voiceDurationSec)}ث · ` : ''}${esc(formatBytes(att.sizeBytes))}</span>
+              <span class="msg-file-meta">فويس${m.voiceDurationSec ? ` · ${Math.round(m.voiceDurationSec)}ث` : ''}</span>
             </div>
           `;
         } else {
           attHtml = `
             <div class="msg-file-card">
-              <div>
-                <strong>📎 ${esc(att.originalName)}</strong>
-                <div class="msg-file-meta"><bdi dir="ltr">${esc(formatBytes(att.sizeBytes))}</bdi> · جودة أصلية · <bdi dir="ltr">SHA-256: <code>${esc(att.sha256Short)}</code></bdi></div>
+              <div class="msg-file-icon" aria-hidden="true">📄</div>
+              <div class="msg-file-info">
+                <strong dir="ltr">${esc(att.originalName)}</strong>
+                <span class="msg-file-meta"><bdi dir="ltr">${esc(formatBytes(att.sizeBytes))}</bdi> · أصلي</span>
               </div>
               <div class="msg-file-actions">
-                ${att.previewSafe ? `<button class="mini-btn" type="button" data-preview-att="${esc(att.id)}">معاينة</button>` : ''}
-                <a class="mini-btn" href="${esc(authFileUrl(att.downloadUrl))}" download>تحميل</a>
+                ${att.previewSafe ? `<button class="mini-btn" type="button" data-preview-att="${esc(att.id)}">معاينة</button>` : `<a class="mini-btn" href="${esc(authFileUrl(att.downloadUrl))}" download>تحميل</a>`}
               </div>
             </div>
           `;
@@ -411,42 +414,50 @@
       const reactionsHtml = (m.reactions || []).map((r) => `
         <button class="msg-reaction-pill" type="button" data-react-id="${esc(m.id)}" data-emoji="${esc(r.emoji)}">${esc(r.emoji)} ${r.count}</button>
       `).join('');
+      const hasMeta = m.isPinned || m.noForward || prioBadge;
 
       return `
         <div class="msg-bubble-row ${mine ? 'mine' : 'theirs'}">
-          <div class="msg-bubble ${m.kind === 'gif' ? 'gif-bubble' : ''} ${m.kind === 'decision' ? 'decision' : ''} ${m.deletedForAll ? 'deleted' : ''}">
+          <div class="msg-bubble ${m.kind === 'gif' ? 'gif-bubble' : ''} ${m.kind === 'decision' ? 'decision' : ''} ${m.deletedForAll ? 'deleted' : ''}" data-bubble-id="${esc(m.id)}">
             ${m.replyTo ? `<div class="msg-quote">${esc(m.replyTo.deletedForAll ? 'رسالة محذوفة' : m.replyTo.bodyText)}</div>` : ''}
-            <div class="msg-bubble-meta">
-              <span>${m.isPinned ? '📌 قرار مثبّت · ' : ''}${m.noForward ? '🚫 بدون توجيه · ' : ''}${prioBadge}</span>
-              <span class="msg-lang-tag">${esc(m.kind === 'gif' ? 'GIF' : m.origLang)}</span>
-            </div>
+            ${hasMeta ? `<div class="msg-bubble-meta"><span>${m.isPinned ? '📌 مثبّت' : ''}${m.noForward ? ' 🚫' : ''}</span>${prioBadge}</div>` : ''}
             ${m.deletedForAll
               ? '<p class="msg-body">تم حذف هذه الرسالة</p>'
               : `
                 ${attHtml}
                 ${m.kind !== 'gif' ? `<p class="msg-body" dir="auto">${esc(m.bodyText)}</p>` : ''}
-                ${transText && transText !== m.bodyText ? `<p class="msg-trans" dir="auto">🌐 ${esc(transText)}</p>` : ''}
+                ${transText && transText !== m.bodyText ? `<p class="msg-trans" dir="auto">${esc(transText)}</p>` : ''}
               `}
-            <div class="msg-bubble-foot">
-              <span>${esc(formatTime(m.createdAt))} ${m.editedAt ? '· معدّلة' : ''} ${statusIcon}</span>
-              ${!m.deletedForAll ? `
-                <div class="msg-bubble-actions">
-                  <button type="button" data-listen-id="${esc(m.id)}" title="استماع بلغتي">🔊</button>
-                  <button type="button" data-reply-id="${esc(m.id)}" title="رد">↩</button>
-                  <button type="button" data-pin-id="${esc(m.id)}" title="تثبيت كقرار">📌</button>
-                  <button type="button" data-react-id="${esc(m.id)}" data-emoji="👍" title="إعجاب">👍</button>
-                  <button type="button" data-react-id="${esc(m.id)}" data-emoji="❤️" title="أحببت">❤️</button>
-                  ${mine ? `<button type="button" data-edit-id="${esc(m.id)}" title="تعديل">✏️</button><button type="button" data-del-id="${esc(m.id)}" title="حذف للجميع">🗑</button>` : ''}
-                </div>
-              ` : ''}
+            <div class="msg-bubble-time">
+              <span>${m.editedAt ? 'معدّلة · ' : ''}${esc(formatTime(m.createdAt))} ${statusIcon}</span>
             </div>
             ${reactionsHtml ? `<div class="msg-reactions-row">${reactionsHtml}</div>` : ''}
+            ${!m.deletedForAll ? `
+              <div class="msg-bubble-actions">
+                <button type="button" data-listen-id="${esc(m.id)}" title="استماع بلغتي">🔊</button>
+                <button type="button" data-reply-id="${esc(m.id)}" title="رد">↩</button>
+                <button type="button" data-pin-id="${esc(m.id)}" title="تثبيت كقرار">📌</button>
+                <button type="button" data-react-id="${esc(m.id)}" data-emoji="👍" title="إعجاب">👍</button>
+                <button type="button" data-react-id="${esc(m.id)}" data-emoji="❤️" title="أحببت">❤️</button>
+                ${mine ? `<button type="button" data-edit-id="${esc(m.id)}" title="تعديل">✏️</button><button type="button" data-del-id="${esc(m.id)}" title="حذف">🗑</button>` : ''}
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
     }).join('');
 
     feed.scrollTop = feed.scrollHeight;
+
+    // Tap any bubble to cleanly toggle its action strip (WhatsApp/Telegram style)
+    feed.querySelectorAll('.msg-bubble').forEach((b) => {
+      b.addEventListener('click', (ev) => {
+        if (ev.target.closest('button, a, audio')) return;
+        const wasOpen = b.classList.contains('show-actions');
+        feed.querySelectorAll('.msg-bubble.show-actions').forEach((x) => x.classList.remove('show-actions'));
+        if (!wasOpen) b.classList.add('show-actions');
+      });
+    });
 
     feed.querySelectorAll('[data-listen-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -636,8 +647,8 @@
     if (state.voiceRec && state.voiceRec.state === 'recording') {
       state.voiceRec.stop();
       if (state.voiceSpeechRec) { try { state.voiceSpeechRec.stop(); } catch {} }
-      btn.textContent = '🎤 فويس';
       btn.classList.remove('recording-pulse');
+      btn.setAttribute('aria-label', 'فويس');
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -673,9 +684,9 @@
         };
         try { sr.start(); state.voiceSpeechRec = sr; } catch {}
       }
-      btn.textContent = '⏹ إيقاف وإرسال';
       btn.classList.add('recording-pulse');
-      notify('جاري تسجيل الفويس مع تحويل الكلام لنص مترجم...');
+      btn.setAttribute('aria-label', 'إيقاف وإرسال');
+      notify('جاري تسجيل الفويس — اضغط الزر الأحمر للإرسال');
     } catch {
       notify('لم يتم منح إذن الميكروفون.');
     }
@@ -800,9 +811,18 @@
       notify(nextVis ? 'رقم هاتفك الآن ظاهر في البحث.' : 'تم إخفاء رقم هاتفك عن نتائج البحث العامة.');
     });
 
+    const syncSendMic = () => {
+      const hasText = Boolean($('msgTextInput')?.value.trim());
+      $('msgSendBtn')?.classList.toggle('hidden', !hasText);
+      $('msgVoiceNoteBtn')?.classList.toggle('hidden', hasText);
+    };
+    syncSendMic();
+
     $('msgUserSearchInput')?.addEventListener('input', (e) => renderUserSearch(e.target.value));
     $('msgMobileBackBtn')?.addEventListener('click', () => {
       $('msgAppView')?.classList.remove('msg-chat-open');
+      $('msgHeaderMenu')?.classList.add('hidden');
+      $('msgAttachSheet')?.classList.add('hidden');
       window.BridgeEmojiGif?.close();
     });
     if (window.BridgeEmojiGif) {
@@ -811,6 +831,7 @@
           const inp = $('msgTextInput');
           if (!inp) return;
           inp.value = `${inp.value}${em}`;
+          syncSendMic();
           inp.focus();
         },
         onGif: async ({ url, title }) => {
@@ -835,16 +856,43 @@
         },
       });
     }
-    $('msgEmojiBtn')?.addEventListener('click', () => window.BridgeEmojiGif?.toggle('emoji'));
-    $('msgGifBtn')?.addEventListener('click', () => window.BridgeEmojiGif?.toggle('gif'));
+    $('msgEmojiBtn')?.addEventListener('click', () => {
+      $('msgAttachSheet')?.classList.add('hidden');
+      window.BridgeEmojiGif?.toggle('emoji');
+    });
+    $('msgGifBtn')?.addEventListener('click', () => {
+      $('msgAttachSheet')?.classList.add('hidden');
+      window.BridgeEmojiGif?.toggle('gif');
+    });
+    $('msgAttachToggleBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.BridgeEmojiGif?.close();
+      $('msgAttachSheet')?.classList.toggle('hidden');
+    });
+    $('msgHeaderMoreBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('msgHeaderMenu')?.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (ev) => {
+      if (!ev.target.closest('#msgHeaderMenu, #msgHeaderMoreBtn')) {
+        $('msgHeaderMenu')?.classList.add('hidden');
+      }
+      if (!ev.target.closest('#msgAttachSheet, #msgAttachToggleBtn')) {
+        $('msgAttachSheet')?.classList.add('hidden');
+      }
+    });
     $('msgSendBtn')?.addEventListener('click', () => {
       window.BridgeEmojiGif?.close();
-      sendTextMessage();
+      $('msgAttachSheet')?.classList.add('hidden');
+      sendTextMessage().then(syncSendMic);
     });
     $('msgTextInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') sendTextMessage();
+      if (e.key === 'Enter') {
+        sendTextMessage().then(syncSendMic);
+      }
     });
     $('msgTextInput')?.addEventListener('input', () => {
+      syncSendMic();
       if (!state.ws || !state.activeConv || state.ws.readyState !== WebSocket.OPEN) return;
       state.ws.send(JSON.stringify({ type: 'typing', conversationId: state.activeConv.id, typing: true }));
       clearTimeout(state.typingTimer);
@@ -858,22 +906,28 @@
     $('msgFileInput')?.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       e.target.value = '';
+      $('msgAttachSheet')?.classList.add('hidden');
       if (!file) return;
       try {
         await uploadChatFile(file, { kind: 'file', caption: $('msgTextInput').value.trim() });
         $('msgTextInput').value = '';
+        syncSendMic();
       } catch (err) {
         notify(err.message);
       }
     });
 
     $('msgVoiceNoteBtn')?.addEventListener('click', toggleVoiceNote);
-    $('msgDictateBtn')?.addEventListener('click', dictateAndTranslate);
+    $('msgDictateBtn')?.addEventListener('click', () => {
+      $('msgAttachSheet')?.classList.add('hidden');
+      dictateAndTranslate();
+    });
     $('msgReplyCancelBtn')?.addEventListener('click', () => { state.replyTo = null; updateReplyBar(); });
     $('msgCallAudioBtn')?.addEventListener('click', () => startCallFromChat('audio'));
     $('msgCallVideoBtn')?.addEventListener('click', () => startCallFromChat('video'));
 
     $('msgChatSearchToggleBtn')?.addEventListener('click', () => {
+      $('msgHeaderMenu')?.classList.add('hidden');
       $('msgInChatSearchBar').classList.toggle('hidden');
       $('msgInChatSearchInput').focus();
     });
@@ -885,9 +939,18 @@
     $('msgInChatSearchInput')?.addEventListener('input', (e) => loadMessages(e.target.value));
 
     $('msgDrawerToggleBtn')?.addEventListener('click', () => {
-      state.drawerOpen = !state.drawerOpen;
-      $('msgDrawer').classList.toggle('hidden', !state.drawerOpen);
-      if (state.drawerOpen) loadDrawerContent();
+      $('msgHeaderMenu')?.classList.add('hidden');
+      state.drawerTab = 'files';
+      state.drawerOpen = true;
+      $('msgDrawer').classList.remove('hidden');
+      loadDrawerContent();
+    });
+    $('msgOpenPrivacyDrawerBtn')?.addEventListener('click', () => {
+      $('msgHeaderMenu')?.classList.add('hidden');
+      state.drawerTab = 'privacy';
+      state.drawerOpen = true;
+      $('msgDrawer').classList.remove('hidden');
+      loadDrawerContent();
     });
     $('msgDrawerCloseBtn')?.addEventListener('click', () => {
       state.drawerOpen = false;

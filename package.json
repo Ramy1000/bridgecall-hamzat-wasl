@@ -2,8 +2,8 @@
   "name": "bridgecall",
   "version": "2.0.0",
   "private": true,
-  "description": "BridgeCall — Multilingual real-time messaging, calling, and translation platform by Ramy (Ramy1000)",
-  "author": "Ramy (Ramy1000) <alpatolprint@gmail.com>",
+  "description": "BridgeCall — Multilingual real-time messaging, calling, and translation platform by Ramy Loutfy",
+  "author": "Ramy Loutfy <alpatolprint@gmail.com>",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22.0.0"

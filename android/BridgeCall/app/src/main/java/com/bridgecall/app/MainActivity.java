@@ -53,7 +53,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * BridgeCall (همزة وصل) Native Android Shell — v1.5.0
+ * BridgeCall Native Android Shell — v2.0.0
  *
  * Verified live translation & voice playback stack:
  *  - Translation:
@@ -93,6 +93,11 @@ public class MainActivity extends Activity {
     private String pendingRecordingSessionId = null;
     private String pendingConsentJson = null;
 
+    private static final String LIVE_APP_URL = "https://bridgecall-51170816816.europe-west2.run.app";
+    private static final int REQ_FILE_CHOOSER = 103;
+    private static final int REQ_MEDIA_PERMS = 104;
+    private android.webkit.ValueCallback<android.net.Uri[]> filePathCallback;
+
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,6 +106,7 @@ public class MainActivity extends Activity {
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         initTextToSpeech(null);
+        requestMediaPermissionsIfNeeded();
 
         webView = new WebView(this);
         WebSettings settings = webView.getSettings();
@@ -110,19 +116,55 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onReceivedError(WebView view, android.webkit.WebResourceRequest request, android.webkit.WebResourceError error) {
+                if (request != null && request.isForMainFrame()) {
+                    String failing = request.getUrl() != null ? request.getUrl().toString() : "";
+                    if (failing.startsWith("https://bridgecall-")) {
+                        view.loadUrl("file:///android_asset/www/index.html");
+                    }
+                }
+            }
+        });
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            try {
+                Intent viewIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                startActivity(viewIntent);
+            } catch (Exception e) {
+                Toast.makeText(MainActivity.this, "تعذر فتح رابط التحميل", Toast.LENGTH_SHORT).show();
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
                 mainHandler.post(() -> request.grant(request.getResources()));
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view, android.webkit.ValueCallback<android.net.Uri[]> callback, FileChooserParams params) {
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                }
+                filePathCallback = callback;
+                try {
+                    Intent intent = params.createIntent();
+                    startActivityForResult(intent, REQ_FILE_CHOOSER);
+                    return true;
+                } catch (Exception e) {
+                    filePathCallback = null;
+                    Toast.makeText(MainActivity.this, "تعذر فتح مدير الملفات", Toast.LENGTH_SHORT).show();
+                    return false;
+                }
             }
         });
 
         webView.addJavascriptInterface(new BridgeNativeInterface(), "BridgeNative");
 
         android.widget.FrameLayout root = new android.widget.FrameLayout(this);
-        root.setBackgroundColor(android.graphics.Color.parseColor("#0B7A7F"));
+        root.setBackgroundColor(android.graphics.Color.parseColor("#0A6C61"));
         root.addView(webView, new android.widget.FrameLayout.LayoutParams(
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT
@@ -143,7 +185,20 @@ public class MainActivity extends Activity {
         }
 
         setContentView(root);
-        webView.loadUrl("file:///android_asset/www/index.html");
+        webView.loadUrl(LIVE_APP_URL);
+    }
+
+    private void requestMediaPermissionsIfNeeded() {
+        ArrayList<String> need = new ArrayList<>();
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            need.add(Manifest.permission.RECORD_AUDIO);
+        }
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            need.add(Manifest.permission.CAMERA);
+        }
+        if (!need.isEmpty()) {
+            requestPermissions(need.toArray(new String[0]), REQ_MEDIA_PERMS);
+        }
     }
 
     private void initTextToSpeech(String preferredEngine) {
@@ -780,6 +835,25 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_FILE_CHOOSER) {
+            if (filePathCallback != null) {
+                android.net.Uri[] results = null;
+                if (resultCode == RESULT_OK && data != null) {
+                    if (data.getClipData() != null) {
+                        int count = data.getClipData().getItemCount();
+                        results = new android.net.Uri[count];
+                        for (int i = 0; i < count; i++) {
+                            results[i] = data.getClipData().getItemAt(i).getUri();
+                        }
+                    } else if (data.getData() != null) {
+                        results = new android.net.Uri[]{ data.getData() };
+                    }
+                }
+                filePathCallback.onReceiveValue(results);
+                filePathCallback = null;
+            }
+            return;
+        }
         if (requestCode == REQ_SPEECH_RECOGNITION && resultCode == RESULT_OK && data != null) {
             ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             if (results != null && !results.isEmpty()) {
@@ -1016,7 +1090,7 @@ public class MainActivity extends Activity {
                     intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, tag);
                     intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
                     intent.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false);
-                    intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "تحدث الآن — همزة وصل");
+                    intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "تحدث الآن — BridgeCall");
                     startActivityForResult(intent, REQ_SPEECH_RECOGNITION);
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this, "التعرف الصوتي غير متاح على هذا الجهاز", Toast.LENGTH_SHORT).show();
@@ -1059,7 +1133,7 @@ public class MainActivity extends Activity {
             mainHandler.post(() -> {
                 Intent share = new Intent(Intent.ACTION_SEND);
                 share.setType("text/plain");
-                share.putExtra(Intent.EXTRA_SUBJECT, title != null ? title : "همزة وصل");
+                share.putExtra(Intent.EXTRA_SUBJECT, title != null ? title : "BridgeCall");
                 share.putExtra(Intent.EXTRA_TEXT, body != null ? body : "");
                 startActivity(Intent.createChooser(share, "مشاركة عبر"));
             });

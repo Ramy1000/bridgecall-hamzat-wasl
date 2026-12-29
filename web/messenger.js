@@ -228,6 +228,7 @@
       let preview = 'ابدأ المحادثة...';
       if (last) {
         if (last.deletedForAll) preview = 'تم حذف هذه الرسالة';
+        else if (last.kind === 'gif') preview = `🎬 ${last.bodyText || 'GIF'}`;
         else if (last.kind === 'voice') preview = `🎤 ${last.bodyText || 'رسالة صوتية'}`;
         else if (last.kind === 'file') preview = `📎 ${last.attachment?.originalName || last.bodyText}`;
         else if (last.kind === 'call') preview = `📞 ${last.bodyText}`;
@@ -324,6 +325,7 @@
     updateReplyBar();
     $('msgEmptyChat').classList.add('hidden');
     $('msgActiveChat').classList.remove('hidden');
+    $('msgAppView')?.classList.add('msg-chat-open');
     renderConversations();
     renderChatHeader();
 
@@ -367,9 +369,12 @@
 
     feed.innerHTML = state.messages.map((m) => {
       const mine = m.senderId === state.user?.id;
+      const gifUrl = m.kind === 'gif' ? (m.translations?._gifUrl || '') : '';
+      const langEntries = Object.entries(m.translations || {}).filter(([k]) => !k.startsWith('_'));
+      const transObj = Object.fromEntries(langEntries);
       const transText = !mine
-        ? (m.translations?.[myLang] || Object.values(m.translations || {})[0] || '')
-        : (Object.values(m.translations || {})[0] || '');
+        ? (transObj[myLang] || Object.values(transObj)[0] || '')
+        : (Object.values(transObj)[0] || '');
       const statusIcon = mine ? (m.readAt ? '✓✓ مقروءة' : m.deliveredAt ? '✓✓' : '✓') : '';
       const prioBadge = m.priority === 'urgent'
         ? '<span class="badge badge-rec">عاجل</span>'
@@ -378,7 +383,9 @@
           : '';
       const att = m.attachment;
       let attHtml = '';
-      if (att && !m.deletedForAll) {
+      if (gifUrl && !m.deletedForAll) {
+        attHtml = `<div class="msg-gif-card"><img src="${esc(gifUrl)}" alt="${esc(m.bodyText || 'GIF')}" loading="lazy" /></div>`;
+      } else if (att && !m.deletedForAll) {
         if (m.kind === 'voice' || att.category === 'audio') {
           attHtml = `
             <div class="msg-voice-card">
@@ -407,17 +414,17 @@
 
       return `
         <div class="msg-bubble-row ${mine ? 'mine' : 'theirs'}">
-          <div class="msg-bubble ${m.kind === 'decision' ? 'decision' : ''} ${m.deletedForAll ? 'deleted' : ''}">
+          <div class="msg-bubble ${m.kind === 'gif' ? 'gif-bubble' : ''} ${m.kind === 'decision' ? 'decision' : ''} ${m.deletedForAll ? 'deleted' : ''}">
             ${m.replyTo ? `<div class="msg-quote">${esc(m.replyTo.deletedForAll ? 'رسالة محذوفة' : m.replyTo.bodyText)}</div>` : ''}
             <div class="msg-bubble-meta">
               <span>${m.isPinned ? '📌 قرار مثبّت · ' : ''}${m.noForward ? '🚫 بدون توجيه · ' : ''}${prioBadge}</span>
-              <span class="msg-lang-tag">${esc(m.origLang)}</span>
+              <span class="msg-lang-tag">${esc(m.kind === 'gif' ? 'GIF' : m.origLang)}</span>
             </div>
             ${m.deletedForAll
               ? '<p class="msg-body">تم حذف هذه الرسالة</p>'
               : `
                 ${attHtml}
-                <p class="msg-body" dir="auto">${esc(m.bodyText)}</p>
+                ${m.kind !== 'gif' ? `<p class="msg-body" dir="auto">${esc(m.bodyText)}</p>` : ''}
                 ${transText && transText !== m.bodyText ? `<p class="msg-trans" dir="auto">🌐 ${esc(transText)}</p>` : ''}
               `}
             <div class="msg-bubble-foot">
@@ -767,7 +774,7 @@
         showAppView();
         connectWs();
         await loadConversations();
-        if (state.conversations.length > 0) openConversation(state.conversations[0]);
+        if (state.conversations.length > 0 && window.innerWidth > 980) openConversation(state.conversations[0]);
         notify(`أهلاً بك يا ${state.user.displayName}!`);
       } catch (err) {
         notify(err.message);
@@ -794,7 +801,46 @@
     });
 
     $('msgUserSearchInput')?.addEventListener('input', (e) => renderUserSearch(e.target.value));
-    $('msgSendBtn')?.addEventListener('click', () => sendTextMessage());
+    $('msgMobileBackBtn')?.addEventListener('click', () => {
+      $('msgAppView')?.classList.remove('msg-chat-open');
+      window.BridgeEmojiGif?.close();
+    });
+    if (window.BridgeEmojiGif) {
+      window.BridgeEmojiGif.configure({
+        onEmoji: (em) => {
+          const inp = $('msgTextInput');
+          if (!inp) return;
+          inp.value = `${inp.value}${em}`;
+          inp.focus();
+        },
+        onGif: async ({ url, title }) => {
+          if (!state.activeConv) return;
+          try {
+            await api(`/api/conversations/${state.activeConv.id}/messages`, {
+              method: 'POST',
+              json: {
+                kind: 'gif',
+                gifUrl: url,
+                gifTitle: title || 'GIF',
+                text: title || 'GIF',
+                origLang: state.user?.preferredLang || 'ar',
+                priority: $('msgPrioritySelect')?.value || 'normal',
+                noForward: Boolean($('msgNoForwardCheck')?.checked),
+              },
+            });
+            window.BridgeEmojiGif.close();
+          } catch (err) {
+            notify(err.message);
+          }
+        },
+      });
+    }
+    $('msgEmojiBtn')?.addEventListener('click', () => window.BridgeEmojiGif?.toggle('emoji'));
+    $('msgGifBtn')?.addEventListener('click', () => window.BridgeEmojiGif?.toggle('gif'));
+    $('msgSendBtn')?.addEventListener('click', () => {
+      window.BridgeEmojiGif?.close();
+      sendTextMessage();
+    });
     $('msgTextInput')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') sendTextMessage();
     });

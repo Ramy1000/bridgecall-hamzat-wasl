@@ -1059,4 +1059,46 @@ test('Messenger v2.0 E2E: phone OTP login, privacy search, WS chat, translated t
   }
 });
 
+test('GET /api/gifs serves animated stickers (Arabic & English search) and messenger accepts kind=gif', async () => {
+  const srv = await startTempServer();
+  try {
+    const allRes = await fetch(`${srv.baseUrl}/api/gifs`);
+    assert.equal(allRes.status, 200);
+    const all = await allRes.json();
+    assert.ok(all.items.length >= 20);
+    assert.ok(all.items[0].url.startsWith('data:image/svg+xml'));
+
+    const arSearch = await (await fetch(`${srv.baseUrl}/api/gifs?q=${encodeURIComponent('ضحك')}`)).json();
+    assert.ok(arSearch.items.some((g) => g.id === 'stk_laugh'));
+
+    // Sign in as Ahmed & send GIF message into seeded conversation
+    const otp = await (await fetch(`${srv.baseUrl}/api/auth/request-otp`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: '+201001112222' }),
+    })).json();
+    const auth = await (await fetch(`${srv.baseUrl}/api/auth/verify-otp`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: otp.phone, code: otp.devOtpCode }),
+    })).json();
+    const hdr = { Authorization: `Bearer ${auth.token}`, 'Content-Type': 'application/json' };
+    const convs = await (await fetch(`${srv.baseUrl}/api/conversations`, { headers: hdr })).json();
+    const convId = convs.conversations[0].id;
+
+    // Reject javascript: URL
+    assert.equal((await fetch(`${srv.baseUrl}/api/conversations/${convId}/messages`, {
+      method: 'POST', headers: hdr, body: JSON.stringify({ kind: 'gif', gifUrl: 'javascript:alert(1)' }),
+    })).status, 400);
+
+    // Accept safe animated sticker
+    const gifMsg = await fetch(`${srv.baseUrl}/api/conversations/${convId}/messages`, {
+      method: 'POST', headers: hdr, body: JSON.stringify({ kind: 'gif', gifUrl: arSearch.items[0].url, gifTitle: arSearch.items[0].title }),
+    });
+    assert.equal(gifMsg.status, 201);
+    const gifData = await gifMsg.json();
+    assert.equal(gifData.message.kind, 'gif');
+    assert.ok(gifData.message.translations._gifUrl.startsWith('data:image/svg+xml'));
+  } finally {
+    await srv.close();
+  }
+});
+
+
 

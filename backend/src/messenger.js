@@ -622,7 +622,7 @@ function createMessengerStore(sqliteDb, { fileStore = null } = {}) {
     const nowIso = now.toISOString();
     const expiresAt = conv.ttl_hours > 0 ? new Date(now.getTime() + conv.ttl_hours * 3600_000).toISOString() : null;
     const safePriority = ALLOWED_PRIORITIES.has(priority) ? priority : 'normal';
-    const safeKind = ['text', 'voice', 'file', 'call', 'sos', 'decision'].includes(kind) ? kind : 'text';
+    const safeKind = ['text', 'voice', 'file', 'gif', 'call', 'sos', 'decision'].includes(kind) ? kind : 'text';
 
     sqliteDb
       .prepare(`

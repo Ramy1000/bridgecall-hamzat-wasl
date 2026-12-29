@@ -31,6 +31,7 @@ const { createRateLimiter } = require('./rateLimit');
 const { createFileStore } = require('./fileStore');
 const { createMessengerStore } = require('./messenger');
 const { extractHeuristicSummary } = require('./summarizer');
+const { searchGifs } = require('./gifs');
 
 const ALLOWED_MODES = new Set(['call', 'face_to_face', 'conference', 'imported']);
 const ALLOWED_STATUSES = new Set(['ready', 'active', 'ended']);
@@ -49,6 +50,9 @@ const MIME_TYPES = {
   '.mp3': 'audio/mpeg',
   '.m4a': 'audio/mp4',
   '.webm': 'audio/webm',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.apk': 'application/vnd.android.package-archive',
 };
 
 class HttpError extends Error {
@@ -359,6 +363,15 @@ function createBridgeServer({
         return;
       }
 
+      if (req.method === 'GET' && pathname === '/api/gifs') {
+        const q = reqUrl.searchParams.get('q') || '';
+        const limit = Number(reqUrl.searchParams.get('limit') || 24);
+        const pos = reqUrl.searchParams.get('pos') || '';
+        const result = await searchGifs({ query: q, limit, pos });
+        sendJson(res, 200, result);
+        return;
+      }
+
       if (pathname.startsWith('/api/') && pathname !== '/api/health') {
         const rl = apiLimiter.check(clientIp);
         if (!rl.allowed) {
@@ -616,12 +629,19 @@ function createBridgeServer({
           const conv = messenger.getConversationForUser(convId, user.id);
           if (!conv) throw new HttpError(404, 'Conversation not found');
           const body = await readJsonBody(req);
-          const text = String(body.text || body.bodyText || '').trim();
+          const isGif = body.kind === 'gif';
+          const gifUrlRaw = isGif ? String(body.gifUrl || '').trim() : '';
+          const validGifUrl = gifUrlRaw && (gifUrlRaw.startsWith('https://') || gifUrlRaw.startsWith('data:image/svg+xml') || gifUrlRaw.startsWith('data:image/gif') || gifUrlRaw.startsWith('data:image/webp')) ? gifUrlRaw : '';
+          if (isGif && !validGifUrl) throw new HttpError(400, 'رابط GIF غير صالح.');
+          const text = String(body.text || body.bodyText || (isGif ? 'GIF' : '')).trim();
           if (!text) throw new HttpError(400, 'نص الرسالة مطلوب.');
           const origLang = getLanguage(body.origLang)?.code || user.preferredLang || 'ar';
           const peerLang = getLanguage(body.targetLang)?.code || conv.peer?.preferredLang || 'en';
           const translations = {};
-          if (peerLang && peerLang !== origLang) {
+          if (isGif && validGifUrl) {
+            translations._gifUrl = validGifUrl;
+            translations._gifTitle = String(body.gifTitle || text).slice(0, 80);
+          } else if (peerLang && peerLang !== origLang) {
             try {
               const tr = await translateText({ text, sourceLang: origLang, targetLang: peerLang });
               translations[peerLang] = tr.translatedText;

@@ -188,6 +188,7 @@
             <div id="msgActiveChat" class="msg-active-chat hidden">
               <header class="msg-chat-header">
                 <div class="msg-peer-head">
+                  <button class="mini-btn msg-back-btn" id="msgMobileBackBtn" type="button" title="العودة للمحادثات" aria-label="العودة">←</button>
                   <div class="msg-avatar" id="msgPeerAvatar">؟</div>
                   <div>
                     <div class="msg-peer-name-row">
@@ -227,12 +228,14 @@
 
               <div class="msg-composer">
                 <div class="msg-composer-tools">
+                  <button class="mini-btn" id="msgEmojiBtn" type="button" title="مكتبة الإيموجي">😀 إيموجي</button>
+                  <button class="mini-btn" id="msgGifBtn" type="button" title="مكتبة GIF والملصقات المتحركة">🎬 GIF</button>
                   <label class="mini-btn" title="إرسال ملف أو صورة بالجودة الأصلية بدون ضغط" style="cursor:pointer">
                     📎 ملف
                     <input type="file" id="msgFileInput" class="hidden" />
                   </label>
                   <button class="mini-btn" id="msgVoiceNoteBtn" type="button" title="تسجيل رسالة صوتية + ترجمتها">🎤 فويس</button>
-                  <button class="mini-btn" id="msgDictateBtn" type="button" title="قلها بصوتك وتترجم لنص للطرف الآخر">✨ إملاء وترجمة</button>
+                  <button class="mini-btn" id="msgDictateBtn" type="button" title="قلها بصوتك وتترجم لنص للطرف الآخر">✨ إملاء</button>
                   <select id="msgPrioritySelect" class="msg-priority-select" title="أولوية الرسالة">
                     <option value="normal">عادي</option>
                     <option value="important">مهم</option>
@@ -240,12 +243,12 @@
                   </select>
                   <label class="msg-nofwd-toggle" title="منع إعادة توجيه الرسائل الحساسة">
                     <input type="checkbox" id="msgNoForwardCheck" />
-                    <span>🚫 توجيه</span>
+                    <span>🚫</span>
                   </label>
                 </div>
                 <div class="msg-composer-row">
-                  <input type="text" id="msgTextInput" placeholder="اكتب رسالة... ستصل مترجمة تلقائياً بلغة الطرف الآخر" />
-                  <button class="btn btn-primary" id="msgSendBtn" type="button">إرسال</button>
+                  <input type="text" id="msgTextInput" placeholder="اكتب رسالة... تُترجم تلقائياً بلغة الطرف الآخر" />
+                  <button class="btn btn-primary msg-send-btn" id="msgSendBtn" type="button" aria-label="إرسال">➤</button>
                 </div>
               </div>
             </div>
@@ -732,11 +735,13 @@
     <span dir="ltr">© 2026 <strong>BridgeCall</strong> — All Rights Reserved.</span>
     · ملكية فكرية مسجلة باسم <strong dir="ltr">Ramy (Ramy1000)</strong>
     · <a href="/about.html" style="color:var(--teal);font-weight:700;text-decoration:none">الملف التعريفي وحقوق الملكية</a>
+    · <a href="/downloads/BridgeCall-v2.0.apk" download style="color:var(--teal);font-weight:700;text-decoration:none">تحميل تطبيق أندرويد APK</a>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/app.js"></script>
   <script src="/webrtc.js"></script>
+  <script src="/emoji-gif.js"></script>
   <script src="/messenger.js"></script>
 </body>
 </html>
